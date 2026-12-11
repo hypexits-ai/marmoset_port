@@ -109,8 +109,8 @@
 .programs{padding:24px clamp(16px,5vw,56px);text-align:left;color:inherit}
 .programs h2{margin:0;font:800 clamp(28px,5vw,58px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.045em}
 .programs p{max-width:730px;line-height:1.55}.arena{position:relative;height:clamp(240px,30vw,320px);overflow:hidden;background:transparent}
-.token{position:absolute;top:0;left:0;box-sizing:border-box;width:var(--size);height:var(--size);display:grid;place-items:center;border-radius:50%;border:1px solid #eee;background:var(--fill);color:var(--ink);font:700 calc(var(--size)*.39)/1 Arial;letter-spacing:-.06em;will-change:transform}
-[data-theme=light] .token{border-color:#292929}.token img{width:53%;height:53%}.app-list{font:500 13px/1.8 Inter,Arial,sans-serif;opacity:.8}
+.token{position:absolute;top:0;left:0;box-sizing:border-box;width:var(--size);height:var(--size);display:grid;place-items:center;will-change:transform}
+.app-list{font:500 13px/1.8 Inter,Arial,sans-serif;opacity:.8}
 </style></head>
 <body data-theme="light">
 
@@ -201,7 +201,13 @@
 
 
 
-<main class="gallery" id="portfolio-grid"></main>
+<main>
+    <section aria-labelledby="product-heading">
+        <h2 id="product-heading" data-tr="product_title" style="text-align:center; font-size:1.8rem; margin:40px 0 20px;">High-poly product visualisation</h2>
+        <div class="gallery" id="product-grid"></div>
+    </section>
+    <div class="gallery" id="portfolio-grid"></div>
+</main>
 
 <section class="contact-section" id="contact" data-aos="fade-up" style="margin: 40px auto; padding: 50px 20px; max-width: 1100px; text-align: center; width: 92%;">
     <h2 data-tr="contact_title" style="margin-top:0; font-size: 1.8rem;">Get in Touch</h2>
@@ -248,7 +254,7 @@
             b2b_desc: "В течение полугода я создавал 3D-контент для всего сайта Cubik.One. Ниже — несколько работ из этого проекта.", 
             b2b_link: "ПЕРЕЙТИ НА CUBIK.ONE",
             b2b_vpn: "*для доступа из России нужен VPN",
-            p1_n: "Продуктовое high-poly", p1_t: "Product Visualisation", p2_n: "Nintendo Switch 2", p2_t: "Product Visualisation", p3_n: "Apple Vision Pro", p3_t: "Product Visualisation", p4_n: "AirPods 5", p4_t: "Product Visualisation", p5_n: "Apple Watch", p5_t: "Product Visualisation", p6_n: "Интерьер", p6_t: "Архивиз", p7_n: "Персонажи", p7_t: "Low-poly", p8_n: "Экстерьер", p8_t: "Архивиз", p9_n: "Техника", p9_t: "High-poly", p10_n: "Окружение", p10_t: "Game-ready", p11_n: "Cinematics", p11_t: "Photorealistic renders",
+            product_title: "Продуктовое high-poly", p1_n: "Marshall Headphones", p1_t: "Product Visualisation", p2_n: "Nintendo Switch 2", p2_t: "Product Visualisation", p3_n: "Apple Vision Pro", p3_t: "Product Visualisation", p4_n: "AirPods 5", p4_t: "Product Visualisation", p5_n: "Apple Watch", p5_t: "Product Visualisation", p6_n: "Интерьер", p6_t: "Архивиз", p7_n: "Персонажи", p7_t: "Low-poly", p8_n: "Экстерьер", p8_t: "Архивиз", p9_n: "Техника", p9_t: "High-poly", p10_n: "Окружение", p10_t: "Game-ready", p11_n: "Cinematics", p11_t: "Photorealistic renders",
             /* НОВОЕ: Перевод 12-го проекта */
             p12_n: "Другие коммерческие работы", p12_t: "Разное"
         },
@@ -264,7 +270,7 @@
             b2b_desc: "Over six months I created 3D content for the entire Cubik.One website. This selection shows a few pieces from that collaboration.", 
             b2b_link: "VISIT CUBIK.ONE",
             b2b_vpn: "*VPN is required for access from Russia",
-            p1_n: "High-poly product visualisation", p1_t: "Product Visualisation", p2_n: "Nintendo Switch 2", p2_t: "Product Visualisation", p3_n: "Apple Vision Pro", p3_t: "Product Visualisation", p4_n: "AirPods 5", p4_t: "Product Visualisation", p5_n: "Apple Watch", p5_t: "Product Visualisation", p6_n: "Interior", p6_t: "Archviz", p7_n: "Characters", p7_t: "Low-poly", p8_n: "Exterior", p8_t: "Archviz", p9_n: "Military", p9_t: "High-poly", p10_n: "Environment", p10_t: "Game-ready", p11_n: "Cinematics", p11_t: "Photorealistic renders",
+            product_title: "High-poly product visualisation", p1_n: "Marshall Headphones", p1_t: "Product Visualisation", p2_n: "Nintendo Switch 2", p2_t: "Product Visualisation", p3_n: "Apple Vision Pro", p3_t: "Product Visualisation", p4_n: "AirPods 5", p4_t: "Product Visualisation", p5_n: "Apple Watch", p5_t: "Product Visualisation", p6_n: "Interior", p6_t: "Archviz", p7_n: "Characters", p7_t: "Low-poly", p8_n: "Exterior", p8_t: "Archviz", p9_n: "Military", p9_t: "High-poly", p10_n: "Environment", p10_t: "Game-ready", p11_n: "Cinematics", p11_t: "Photorealistic renders",
             /* НОВОЕ: Перевод 12-го проекта */
             p12_n: "Other Commercial Works", p12_t: "Mixed"
         }
@@ -356,8 +362,6 @@
             for (let i = 1; i <= p.imgCount; i++) { images.push(`images/p${p.id}_${i}.webp`); }
             return { id: p.id, images: images };
         });
-        const productImages = myWorks.slice(0, 5).flatMap(work => work.images);
-        myWorks.splice(0, 5, { id: 1, images: productImages });
         updateUI();
     }
 
@@ -421,7 +425,12 @@
 
     function renderGallery() {
         const grid = document.getElementById('portfolio-grid'); grid.innerHTML = '';
-        myWorks.forEach((w, i) => grid.appendChild(createCard(w, i)));
+        const products = document.getElementById('product-grid');
+        products.replaceChildren();
+        myWorks.forEach((work, index) => {
+            const target = work.id <= 5 ? products : grid;
+            target.appendChild(createCard(work, index));
+        });
     }
 
     let cW = 0, cI = 0, lbFull = '';
