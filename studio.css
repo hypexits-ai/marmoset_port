@@ -24,6 +24,7 @@
 .studio-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 20px; }
 .studio-grid button { padding:0; border:0; background:transparent; color:inherit; text-align:left; font:inherit; cursor:zoom-in; }
 .studio-grid img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:clamp(14px,2vw,24px); }
+.studio-grid button[aria-label="Bottle"] img { object-fit:contain; background:#eceeed; }
 @media(max-width:650px) {
     .studio-header { grid-template-columns:1fr; gap:18px; }
     .studio-grid { gap:16px 12px; }

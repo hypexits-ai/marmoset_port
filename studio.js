@@ -7,17 +7,17 @@ function openStudio(id, count, index) {
     lb.showModal();
 }
 const studioGrid = document.querySelector('.studio-grid');
-for (const [id, name, count] of [
-    [13, 'Bottle', 4],
-    [14, 'Carpet', 12],
-    [15, 'Case', 7],
-    [16, 'Converter', 5],
+for (const [id, name, count, cover] of [
+    [13, 'Bottle', 4, 3],
+    [14, 'Carpet', 12, 7],
+    [15, 'Case', 7, 1],
+    [16, 'Converter', 5, 4],
 ]) {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.setAttribute('aria-label', name);
-    tile.innerHTML = `<img loading="lazy" decoding="async" src="images/thumbs/p${id}_1.webp" alt="">`;
-    tile.onclick = () => openStudio(id, count, 0);
+    tile.innerHTML = `<img loading="lazy" decoding="async" src="images/thumbs/p${id}_${cover}.webp" alt="">`;
+    tile.onclick = () => openStudio(id, count, cover - 1);
     studioGrid.append(tile);
 }
 for(let i=0;i<11;i++) {
