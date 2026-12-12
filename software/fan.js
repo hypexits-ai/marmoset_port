@@ -4,65 +4,49 @@ const apps = [
     "Blender",
     "bl.svg",
     "Моделирую предметы для крупных планов. Готовлю игровую сетку и UV-развёртку.",
-    "I model products for close-ups and prepare game meshes and UV layouts.",
-    "3D-редактор для моделирования, анимации и рендеринга.",
-    "A 3D suite for modelling, animation and rendering."
+    "I model products for close-ups and prepare game meshes and UV layouts."
   ],
   [
     "Substance 3D Painter",
     "pt.png",
     "Запекаю карты с high-poly модели. Рисую маски износа и собираю PBR-материалы.",
-    "I bake high-poly detail and paint wear masks for PBR materials.",
-    "Редактор текстур для рисования материалами прямо на поверхности 3D-модели.",
-    "A texturing tool for painting materials directly onto a 3D model."
+    "I bake high-poly detail and paint wear masks for PBR materials."
   ],
   [
     "Unreal Engine",
     "ue.svg",
     "Собираю игровые сцены. Настраиваю свет и проверяю материалы в реальном времени.",
-    "I build game scenes, light them and review materials in real time.",
-    "Игровой движок для интерактивных сцен и визуализации в реальном времени.",
-    "A game engine for interactive scenes and real-time rendering."
+    "I build game scenes, light them and review materials in real time."
   ],
   [
     "Photoshop",
     "ps.png",
     "Дорабатываю текстуры и маски. Ретуширую детали и выравниваю цвет рендера.",
-    "I refine textures and masks, retouch details and balance the colours of a render.",
-    "Редактор изображений со слоями, масками и инструментами ретуши.",
-    "An image editor with layers, masks and retouching tools."
+    "I refine textures and masks, retouch details and balance the colours of a render."
   ],
   [
     "After Effects",
     "ae.png",
     "Делаю моушен-трекинг: привязываю графику к движению в кадре. Собираю рендер-пассы.",
-    "I track motion to attach graphics to moving footage and composite render passes.",
-    "Программа для моушен-дизайна и композитинга: совмещает съёмку, графику и визуальные эффекты.",
-    "A motion graphics and compositing application for combining footage, graphics and visual effects."
+    "I track motion to attach graphics to moving footage and composite render passes."
   ],
   [
     "Cascadeur",
     "ca.png",
     "Ставлю ключевые позы. Уточняю баланс и перенос веса в движении персонажа.",
-    "I pose characters and refine balance and weight shifts in motion.",
-    "Редактор анимации персонажей с физическими подсказками для поз и траекторий движения.",
-    "A character animation editor with physics-based tools for refining poses and motion."
+    "I pose characters and refine balance and weight shifts in motion."
   ],
   [
     "EmberGen",
     "em.svg",
     "Создаю объёмный дым и огонь. Подбираю форму и скорость симуляции под кадр.",
-    "I simulate smoke and fire and tune their shape and speed for each shot.",
-    "Симулятор объёмных эффектов для огня, дыма и взрывов в реальном времени.",
-    "A real-time volumetric simulator for fire, smoke and explosions."
+    "I simulate smoke and fire and tune their shape and speed for each shot."
   ],
   [
     "Higgsfield",
     "hi.png",
     "Пробую композицию и движение камеры с помощью ИИ до финального рендера.",
-    "I explore composition and camera motion with AI before the final render.",
-    "Платформа для генерации изображений и видео с управлением движением камеры.",
-    "An AI image and video platform with camera motion controls."
+    "I explore composition and camera motion with AI before the final render."
   ]
 ];
 const host=document.querySelector('software-fan');
@@ -94,7 +78,6 @@ apps.forEach(([name],i)=>{
  btn.style.setProperty('--i',i);
  field.append(btn);
 });
-const summary=root.querySelector('.summary');
 let ru=false;
 const deck=root.querySelector('.deck');
 const cards=[...deck.querySelectorAll('.card')],hits=[...deck.querySelectorAll('.hit')];
@@ -111,8 +94,6 @@ function show(i){
  });
  current.textContent=i<0?(ru?'Колода':'Deck'):hits[i].getAttribute('aria-label');
  action.textContent=pinned<0?(ru?'Раскрыть':'Open'):(ru?'Сложить':'Close');
- summary.hidden=i<0;
- summary.textContent=i<0?'':apps[i][ru?4:5];
 }
 function pin(i){pinned=i;show(i)}
 hits.forEach((hit,i)=>{
